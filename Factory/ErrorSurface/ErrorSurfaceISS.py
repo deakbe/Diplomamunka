@@ -1,6 +1,7 @@
 import open3d as o3d
 import numpy as np
 
+from Factory.Strategies.ErrorMetricStrategy import ErrorMetric
 from Factory.ErrorSurface.ErrorSurfaceBase import ErrorSurfaceBase
 
 def load_point_cloud():
@@ -44,7 +45,8 @@ class ErrorSurfaceISS(ErrorSurfaceBase):
             a_kp = self._iss_method.detect(a, g21, g32)
             b_kp = self._iss_method.detect(b, g21, g32)
 
-            err = self._error_metric.compute(a_kp, b_kp, t, 0.05)
+            error_metric = ErrorMetric(self._error_metric, a_kp, b_kp, t, 0.05)
+            err = error_metric.compute_error()
 
             if not np.isnan(err):
                 errors.append(err)
